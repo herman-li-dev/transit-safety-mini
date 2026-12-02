@@ -2,6 +2,8 @@
 
 This plain Python script counts VPD incidents within an inclusive 200 metres of each Mount Pleasant boarding stop for 2021–2025. It produces incident counts, not estimates of passenger risk. Results of the real run are at the end of this file.
 
+**Interactive map (250 m):** https://herman-li-dev.github.io/transit-safety-mini/outputs/map_250m.html
+
 ## Inputs and download dates
 
 Manually place exactly one file of each type in `data/` beside `analysis.py`. Filenames are flexible; extensions are matched without case sensitivity. Files must be directly in `data/`, not nested in subdirectories. Missing or multiple candidates produce an error listing the files found. The script does not download or modify inputs.
