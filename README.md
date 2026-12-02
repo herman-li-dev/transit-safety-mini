@@ -52,6 +52,14 @@ Each run overwrites only the files for its selected radius. The steps and result
 
 Open `outputs/map_250m.html` in a browser with internet access to load the OpenStreetMap tiles and Leaflet resources. The view fits the Mount Pleasant boundary, shown as a dark outline with no fill. Blue circles mark boarding stops; their area is proportional to the five-year incident total, with the largest circle having a 22-pixel radius. These symbols are measured in screen pixels and do not depict geographic 250 m buffers. Larger circles are drawn first so smaller circles remain on top. Click a circle for the stop name and its total within 250 m for 2021–2025. Zero totals have zero-radius symbols. The HTML contains random IDs, so reruns are not byte-identical.
 
+What the circles mean:
+
+- Each circle is one of the 68 boarding stops inside the boundary, centred on the stop. The largest is Northbound Cambie St @ W 7th Ave (1,903 incidents).
+- Color carries no meaning: every stop is the same blue. Darker patches are only semi-transparent circles overlapping.
+- A larger circle does not mean a more dangerous stop. It is a count, not divided by ridership, and incidents against people have no coordinates, so it mostly reflects theft and other property crime.
+- Do not add circles together: nearby stops share incidents.
+- Stops near the boundary are likely undercounted because adjacent neighborhoods are not in the data. The three largest circles sit on the western boundary.
+
 ### Additional 250 m limitations
 
 All limitations below also apply to 250 m. Wider search circles can overlap more, increasing shared incidents between stops; summing stop totals still double-counts incidents. Wider circles also extend farther beyond the neighborhood boundary, increasing the potential for omitted incidents from adjacent neighborhoods. Only VPD rows labeled Mount Pleasant are available, so this boundary undercount cannot be quantified here. The wider radius changes proximity counts and rankings; it does not estimate passenger risk.
