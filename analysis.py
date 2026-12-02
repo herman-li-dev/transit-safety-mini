@@ -1,7 +1,9 @@
-"""Count Mount Pleasant incidents within 200 metres of boarding stops, 2021–2025."""
+"""Count Mount Pleasant incidents within 200 or 250 metres of boarding stops, 2021–2025."""
 
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
+import argparse
+import html
 import math
 import sys
 
@@ -22,6 +24,8 @@ YEARS = list(range(2021, 2026))
 AREA = "Mount Pleasant"
 METRIC_CRS = "EPSG:32610"
 BOUNDARY_NAME_COLUMN = "name"  # Verify this against the downloaded City GeoJSON.
+DEFAULT_BUFFER_M = 200
+BUFFER_OPTIONS = (200, 250)
 
 
 def input_files():
@@ -54,7 +58,9 @@ def require_columns(table, required, label):
         raise ValueError(f"{label}: missing required columns {missing}. Columns found: {list(table.columns)}")
 
 
-def main():
+def main(buffer_m=DEFAULT_BUFFER_M):
+    count_column = f"incidents_{buffer_m}m"
+    suffix = "" if buffer_m == DEFAULT_BUFFER_M else f"_{buffer_m}m"
     # 1. LOAD — Seeing the schema and yearly coverage prevents analyzing the wrong extract.
     print("\n1. Load inputs and check coverage")
     crime_path, gtfs_path, boundary_path = input_files()
@@ -156,13 +162,13 @@ def main():
         raise ValueError("No boarding stops are covered by the Mount Pleasant boundary; check the GTFS and boundary inputs.")
 
     # 5. COUNT — A full stop-by-year grid keeps zero-incident years visible.
-    print("\n5. Count incidents within an inclusive 200 metres")
+    print(f"\n5. Count incidents within an inclusive {buffer_m} metres")
     matches = gpd.sjoin(incidents[["YEAR", "geometry"]], stops[["stop_id", "geometry"]],
-                        how="inner", predicate="dwithin", distance=200)
+                        how="inner", predicate="dwithin", distance=buffer_m)
     grid = pd.MultiIndex.from_product([sorted(stops["stop_id"]), YEARS], names=["stop_id", "year"])
     counts = matches.groupby(["stop_id", "YEAR"]).size()
     counts.index = counts.index.set_names(["stop_id", "year"])
-    results = counts.reindex(grid, fill_value=0).rename("incidents_200m").reset_index()
+    results = counts.reindex(grid, fill_value=0).rename(count_column).reset_index()
     metadata = stops[["stop_id", "stop_name", "stop_lat", "stop_lon"]].rename(columns={"stop_lat": "lat", "stop_lon": "lon"})
     results = results.merge(metadata, on="stop_id", validate="many_to_one")
     print(f"Incident-stop matches: {len(matches):,}; complete stop x year rows: {len(results):,}")
@@ -170,18 +176,18 @@ def main():
     # 6. KPI — Undefined growth stays blank, and tied totals have a reproducible order.
     print("\n6. Calculate yearly change and stop rankings")
     results = results.sort_values(["stop_id", "year"]).reset_index(drop=True)
-    previous = results.groupby("stop_id")["incidents_200m"].shift(1)
-    results["yoy_pct"] = (results["incidents_200m"] - previous) / previous.where(previous.ne(0)) * 100
-    totals = results.groupby("stop_id", as_index=False)["incidents_200m"].sum().rename(columns={"incidents_200m": "total_2021_2025"})
+    previous = results.groupby("stop_id")[count_column].shift(1)
+    results["yoy_pct"] = (results[count_column] - previous) / previous.where(previous.ne(0)) * 100
+    totals = results.groupby("stop_id", as_index=False)[count_column].sum().rename(columns={count_column: "total_2021_2025"})
     totals = totals.sort_values(["total_2021_2025", "stop_id"], ascending=[False, True]).reset_index(drop=True)
     totals["rank"] = totals.index + 1
     results = results.merge(totals, on="stop_id", validate="many_to_one")
-    results = results[["stop_id", "stop_name", "lat", "lon", "year", "incidents_200m", "yoy_pct", "total_2021_2025", "rank"]]
+    results = results[["stop_id", "stop_name", "lat", "lon", "year", count_column, "yoy_pct", "total_2021_2025", "rank"]]
     top10 = totals.head(10).merge(metadata, on="stop_id", validate="one_to_one").sort_values("rank")
     unique_incidents = matches.loc[~matches.index.duplicated()]
     trend = unique_incidents.groupby("YEAR").size().reindex(YEARS, fill_value=0)
-    print(f"Unique incidents within 200 m of at least one selected stop: {len(unique_incidents):,}")
-    print(trend.rename("unique_incidents_200m").to_string())
+    print(f"Unique incidents within {buffer_m} m of at least one selected stop: {len(unique_incidents):,}")
+    print(trend.rename(f"unique_incidents_{buffer_m}m").to_string())
     print(top10[["rank", "stop_id", "stop_name", "total_2021_2025"]].to_string(index=False))
 
     # 7. OUTPUT — Clear single-series charts and a tidy CSV make the findings reviewable.
@@ -200,17 +206,17 @@ def main():
         ax.tick_params(length=0, pad=8)
 
     OUTPUTS.mkdir(exist_ok=True)
-    results.to_csv(OUTPUTS / "results.csv", index=False, na_rep="")
+    results.to_csv(OUTPUTS / f"results{suffix}.csv", index=False, na_rep="")
     fig, ax = plt.subplots(figsize=(9, 5), dpi=dpi, layout="constrained")
     ax.plot(YEARS, trend.to_numpy(), color="#257de0", linewidth=2 * 72 / dpi,
             marker="o", markersize=8 * 72 / dpi)
     ax.set(title="Mount Pleasant: incidents near boarding stops", xlabel="Year",
-           ylabel="Unique incidents within 200 m")
+           ylabel=f"Unique incidents within {buffer_m} m")
     ax.set_xticks(YEARS)
     ax.set_ylim(0, max(1, trend.max() * 1.15))
     ax.yaxis.set_major_locator(MaxNLocator(integer=True))
     style_axes(ax, "y")
-    fig.savefig(OUTPUTS / "yearly_trend.png", dpi=dpi)
+    fig.savefig(OUTPUTS / f"yearly_trend{suffix}.png", dpi=dpi)
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(11, 7), dpi=dpi, layout="constrained")
@@ -219,13 +225,41 @@ def main():
     ax.set_yticks(range(len(top10)), labels=labels)
     ax.invert_yaxis()
     ax.bar_label(bars, padding=4, fmt="%d", color="#191919")
-    ax.set(title="Top 10 Mount Pleasant stops, 2021–2025", xlabel="Incidents within 200 m")
+    ax.set(title="Top 10 Mount Pleasant stops, 2021–2025", xlabel=f"Incidents within {buffer_m} m")
     ax.set_xlim(0, max(1, top10["total_2021_2025"].max() * 1.22))
     ax.xaxis.set_major_locator(MaxNLocator(integer=True))
     style_axes(ax, "x")
-    fig.savefig(OUTPUTS / "top10_stops.png", dpi=dpi)
+    fig.savefig(OUTPUTS / f"top10_stops{suffix}.png", dpi=dpi)
     plt.close(fig)
-    print(f"Wrote results.csv ({len(results):,} rows), yearly_trend.png, and top10_stops.png to {OUTPUTS}")
+    print(f"Wrote results{suffix}.csv ({len(results):,} rows), yearly_trend{suffix}.png, and top10_stops{suffix}.png to {OUTPUTS}")
+
+    if buffer_m == 250:
+        import folium
+
+        map_boundary = gpd.GeoSeries([boundary], crs=METRIC_CRS).to_crs("EPSG:4326")
+        west, south, east, north = map_boundary.total_bounds
+        stop_map = folium.Map(tiles="OpenStreetMap")
+        stop_map.fit_bounds([[south, west], [north, east]])
+        folium.GeoJson(
+            map_boundary.__geo_interface__,
+            style_function=lambda feature: {"color": "#191919", "fill": False},
+        ).add_to(stop_map)
+        map_stops = totals.merge(metadata, on="stop_id", validate="one_to_one").sort_values(
+            ["total_2021_2025", "stop_id"], ascending=[False, True]
+        )
+        max_total = map_stops["total_2021_2025"].max()
+        for stop in map_stops.itertuples(index=False):
+            total = int(stop.total_2021_2025)
+            radius = 22 * math.sqrt(total / max_total) if max_total > 0 else 0
+            popup = (f"{html.escape(str(stop.stop_name))}<br>"
+                     f"Incidents within 250 m, 2021-2025: {total}")
+            folium.CircleMarker(
+                location=[stop.lat, stop.lon], radius=radius,
+                color="#257de0", fill=True, fill_opacity=0.5,
+                popup=popup,
+            ).add_to(stop_map)
+        stop_map.save(OUTPUTS / "map_250m.html")
+        print(f"Wrote map_250m.html to {OUTPUTS}")
 
     # 8. DOCUMENT — Recording actual coverage and exclusions keeps conclusions honest.
     print("\n8. Record the real run in README.md")
@@ -235,8 +269,12 @@ def main():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--buffer", type=int, choices=BUFFER_OPTIONS, default=DEFAULT_BUFFER_M,
+                        help="Incident search radius in metres (default: %(default)s)")
+    args = parser.parse_args()
     try:
-        main()
+        main(args.buffer)
     except (ValueError, OSError, BadZipFile) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         sys.exit(1)

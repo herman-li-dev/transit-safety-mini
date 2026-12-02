@@ -3,3 +3,4 @@ geopandas==1.1.4
 shapely==2.1.2
 pyproj==3.7.1
 matplotlib==3.10.9
+folium==0.20.0

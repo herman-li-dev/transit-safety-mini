@@ -28,6 +28,32 @@ py -3.10 -m venv .venv
 
 All paths are relative to the script, so the working directory does not matter. With empty `data/`, execution exits with status 1 and a readable missing-file message, without a traceback or outputs. With valid data, the script creates `outputs/` if needed and overwrites only its three named deliverables. Charts use Matplotlib's noninteractive Agg backend.
 
+The default run above uses 200 m. You can also select the radius explicitly; only 200 and 250 are accepted:
+
+```powershell
+.\.venv\Scripts\python.exe analysis.py --buffer 200
+.\.venv\Scripts\python.exe analysis.py --buffer 250
+```
+
+The three-deliverable behavior described above applies to 200 m, which creates no map. The 250 m run uses the same analysis with an inclusive 250 m distance and writes four separate files, leaving all 200 m outputs untouched:
+
+- `outputs/results_250m.csv`: the same column order and KPI definitions, with `incidents_250m` replacing `incidents_200m`.
+- `outputs/yearly_trend_250m.png`: unique incidents within 250 m of at least one selected stop, by year.
+- `outputs/top10_stops_250m.png`: up to ten stops ranked by their five-year counts within 250 m.
+- `outputs/map_250m.html`: an interactive map of all selected boarding stops and their five-year counts within 250 m.
+
+`outputs/map_250m.png` is a screenshot of that map taken in headless Chrome; the script does not create it.
+
+Each run overwrites only the files for its selected radius. The steps and results below describe the default 200 m analysis; the 250 m results are in the last section.
+
+### Reading the 250 m map
+
+Open `outputs/map_250m.html` in a browser with internet access to load the OpenStreetMap tiles and Leaflet resources. The view fits the Mount Pleasant boundary, shown as a dark outline with no fill. Blue circles mark boarding stops; their area is proportional to the five-year incident total, with the largest circle having a 22-pixel radius. These symbols are measured in screen pixels and do not depict geographic 250 m buffers. Larger circles are drawn first so smaller circles remain on top. Click a circle for the stop name and its total within 250 m for 2021–2025. Zero totals have zero-radius symbols. The HTML contains random IDs, so reruns are not byte-identical.
+
+### Additional 250 m limitations
+
+All limitations below also apply to 250 m. Wider search circles can overlap more, increasing shared incidents between stops; summing stop totals still double-counts incidents. Wider circles also extend farther beyond the neighborhood boundary, increasing the potential for omitted incidents from adjacent neighborhoods. Only VPD rows labeled Mount Pleasant are available, so this boundary undercount cannot be quantified here. The wider radius changes proximity counts and rankings; it does not estimate passenger risk.
+
 ## Eight steps and interview explanations
 
 1. **Load and check coverage.** “I inspect the schema and yearly coverage before trusting the extract.” Filter exactly `NEIGHBOURHOOD = Mount Pleasant` and years 2021–2025. Print counts, maximum valid month per year, and warnings for zero years, invalid months, or a maximum below December. Seeing December alone does not prove completeness.
@@ -106,3 +132,38 @@ Top 10 stops, 2021-2025 total:
 What the top stop shows: at stop 11227, 1,566 of 1,806 incidents (87%) are `Other Theft`, and 1,087 are on the 23XX block of Cambie St. The ranking reflects where theft is recorded, not danger at the stop.
 
 Checks done on this run: stops 176, 13202, 784 (random) and 11227 were recounted with pyproj distances in EPSG:32610 and matched `results.csv` for every year; a rerun in an empty output folder gave byte-identical files; both charts were reviewed by eye.
+
+## 250 m results (run 2026-12-02)
+
+Same inputs and the same 10,015 located incidents and 68 stops as the 200 m run. Unique incidents within 250 m of at least one stop: 9,398 (8,587 at 200 m).
+
+| Year | Incidents | Change |
+| --- | --- | --- |
+| 2021 | 1,944 | |
+| 2022 | 1,923 | -1.1% |
+| 2023 | 1,957 | +1.8% |
+| 2024 | 1,711 | -12.6% |
+| 2025 | 1,863 | +8.9% |
+
+Top 10 stops within 250 m, 2021-2025 total:
+
+| Rank | Stop | stop_id | Incidents (250 m) | Rank at 200 m | Incidents (200 m) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Northbound Cambie St @ W 7th Ave | 11227 | 1,903 | 1 | 1,806 |
+| 2 | Broadway-City Hall Station @ Platform 1 | 11279 | 1,483 | 2 | 1,264 |
+| 3 | Broadway-City Hall Station @ Bay 2 | 12960 | 1,262 | 59 | 114 |
+| 4 | Eastbound E Broadway @ Main St | 2120 | 1,248 | 11 | 673 |
+| 5 | Eastbound E Broadway @ Kingsway | 887 | 1,242 | 4 | 959 |
+| 6 | Westbound Kingsway @ E Broadway | 8622 | 1,225 | 3 | 996 |
+| 7 | Eastbound Kingsway @ E Broadway | 1143 | 1,195 | 6 | 906 |
+| 8 | Westbound E Broadway @ Scotia St | 857 | 1,139 | 7 | 886 |
+| 9 | Westbound E 10 Ave @ Kingsway | 10895 | 1,111 | 5 | 942 |
+| 10 | Eastbound E Broadway @ Kingsway | 779 | 1,097 | 8 | 803 |
+
+Changes from 200 m: ranks 1 and 2 are the same stops. Stops 12960 (Bay 2) and 2120 enter the top 10; 856 and 10362 leave it (ranks 13 and 12).
+
+**The ranking is sensitive to the radius.** Stop 12960 goes from rank 59 (114 incidents) to rank 3 (1,262). Of the 1,148 incidents added, 852 are on the 23XX block of Cambie St and 252 on the 4XX block of W 8th Ave, which fall 219-245 m from the stop. VPD places property incidents at block level, so a whole block can cross the threshold at once. 1,051 of the 1,148 are `Other Theft`.
+
+At 250 m, 29 of 68 stops are within 250 m of the boundary, including ranks 1-3 (8 m, 4 m and 4 m), so their counts are likely too low.
+
+Checks done on this run: all 68 stops were recounted with pyproj distances in EPSG:32610 and matched `results_250m.csv` for every year; no stop has fewer incidents at 250 m than at 200 m; the 200 m CSV and charts are byte-identical to before; the map has 68 circles whose position, radius, name and total match the CSV; the map screenshot and both 250 m charts were reviewed by eye.
