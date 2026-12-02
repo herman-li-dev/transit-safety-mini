@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_c863259e5a31bd26ed0671cae70a94f8 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_c863259e5a31bd26ed0671cae70a94f8" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_c863259e5a31bd26ed0671cae70a94f8 = L.map(
+                "map_c863259e5a31bd26ed0671cae70a94f8",
+                {
+                    center: [0.0, 0.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 1,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_7420df571b55515c49231379056127dc = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_7420df571b55515c49231379056127dc.addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+            map_c863259e5a31bd26ed0671cae70a94f8.fitBounds(
+                [[49.25619888212427, -123.11504364013672], [49.27297210600128, -123.0774154663086]],
+                {}
+            );
+        
+    
+        function geo_json_023a34c6384153022a5862def382239b_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#191919", "fill": false};
+            }
+        }
+
+        function geo_json_023a34c6384153022a5862def382239b_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_023a34c6384153022a5862def382239b = L.geoJson(null, {
+                onEachFeature: geo_json_023a34c6384153022a5862def382239b_onEachFeature,
+            
+                style: geo_json_023a34c6384153022a5862def382239b_styler,
+            ...{
+}
+        });
+
+        function geo_json_023a34c6384153022a5862def382239b_add (data) {
+            geo_json_023a34c6384153022a5862def382239b
+                .addData(data);
+        }
+            geo_json_023a34c6384153022a5862def382239b_add({"bbox": [-123.11504364013672, 49.25619888212427, -123.0774154663086, 49.27297210600128], "features": [{"bbox": [-123.11504364013672, 49.25619888212427, -123.0774154663086, 49.27297210600128], "geometry": {"coordinates": [[[-123.10066986083984, 49.26913070585481], [-123.09692382812501, 49.267005919477846], [-123.09688568115234, 49.266975401899714], [-123.09683990478516, 49.266948699018855], [-123.09679412841797, 49.266925810835254], [-123.09674072265626, 49.266899107954394], [-123.09669494628906, 49.26688003446808], [-123.09664154052736, 49.26685714628448], [-123.09658813476562, 49.266841887495396], [-123.0965347290039, 49.26682662870635], [-123.09647369384764, 49.26681136991728], [-123.09642028808594, 49.266799925825495], [-123.0963592529297, 49.266788481733684], [-123.09629821777344, 49.26678085233917], [-123.09623718261717, 49.266773222944636], [-123.09618377685547, 49.26677322294464], [-123.09612274169923, 49.26676940824736], [-123.08999633789061, 49.26672744657745], [-123.08967590332031, 49.26670837309112], [-123.08936309814455, 49.26667404081573], [-123.0890579223633, 49.2666320791458], [-123.08874511718751, 49.26657867338409], [-123.08196258544923, 49.26527023222195], [-123.08179473876955, 49.265235899946575], [-123.08162689208983, 49.265209197065715], [-123.08145904541016, 49.26518630888213], [-123.08129119873047, 49.26517105009306], [-123.08111572265625, 49.265159606001255], [-123.08094787597658, 49.265155791304], [-123.0774154663086, 49.26514053251493], [-123.07758331298827, 49.25662612821801], [-123.07778930664062, 49.256633757612555], [-123.07779693603514, 49.25619888212427], [-123.08984375, 49.25637817289576], [-123.10120391845705, 49.25654601957542], [-123.11504364013672, 49.256870268843], [-123.1144485473633, 49.2717742910599], [-123.11107635498047, 49.272926329634096], [-123.10169982910158, 49.27297210600128], [-123.09999847412111, 49.2727508535599], [-123.10003662109375, 49.271923064253244], [-123.10060119628906, 49.270889281294274], [-123.10066986083984, 49.26913070585481]]], "type": "Polygon"}, "id": "0", "properties": {}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_023a34c6384153022a5862def382239b.addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+            var circle_marker_3b2fd5de6d4824562c3734e812781cc1 = L.circleMarker(
+                [49.264648, -123.114622],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 22.0, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_bee846da7349b922652fdb92faa76f2d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_da6ab86ee390a9a6591f0eb6554e3f8c = $(`<div id="html_da6ab86ee390a9a6591f0eb6554e3f8c" style="width: 100.0%; height: 100.0%;">Northbound Cambie St @ W 7th Ave<br>Incidents within 250 m, 2021-2025: 1903</div>`)[0];
+                popup_bee846da7349b922652fdb92faa76f2d.setContent(html_da6ab86ee390a9a6591f0eb6554e3f8c);
+            
+        
+
+        circle_marker_3b2fd5de6d4824562c3734e812781cc1.bindPopup(popup_bee846da7349b922652fdb92faa76f2d)
+        ;
+
+        
+    
+    
+            var circle_marker_2180d7c70afe8cb39a8c08d22a03b979 = L.circleMarker(
+                [49.262725, -123.114753],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 19.42110168737719, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_8363b86888ed691862494b3bc87d7536 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b99c045a2421cc96fea0f8cf5b261730 = $(`<div id="html_b99c045a2421cc96fea0f8cf5b261730" style="width: 100.0%; height: 100.0%;">Broadway-City Hall Station @ Platform 1<br>Incidents within 250 m, 2021-2025: 1483</div>`)[0];
+                popup_8363b86888ed691862494b3bc87d7536.setContent(html_b99c045a2421cc96fea0f8cf5b261730);
+            
+        
+
+        circle_marker_2180d7c70afe8cb39a8c08d22a03b979.bindPopup(popup_8363b86888ed691862494b3bc87d7536)
+        ;
+
+        
+    
+    
+            var circle_marker_54d11da0ecf8347b84609a5528fd3676 = L.circleMarker(
+                [49.261959, -123.114784],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.915666280266997, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_8e25b11a5a136addeb4c8404233bf7c3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_10b47a6d877ed22efff0a70e3ae7868d = $(`<div id="html_10b47a6d877ed22efff0a70e3ae7868d" style="width: 100.0%; height: 100.0%;">Broadway-City Hall Station @ Bay 2<br>Incidents within 250 m, 2021-2025: 1262</div>`)[0];
+                popup_8e25b11a5a136addeb4c8404233bf7c3.setContent(html_10b47a6d877ed22efff0a70e3ae7868d);
+            
+        
+
+        circle_marker_54d11da0ecf8347b84609a5528fd3676.bindPopup(popup_8e25b11a5a136addeb4c8404233bf7c3)
+        ;
+
+        
+    
+    
+            var circle_marker_ddb9b964b76b674e7badd1baaa6f899b = L.circleMarker(
+                [49.262801, -123.10042],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.816015396947698, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_5ecf71be56fecb12071071ad5ffc4e56 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7b6d3dd51334879e60e03087153b6f84 = $(`<div id="html_7b6d3dd51334879e60e03087153b6f84" style="width: 100.0%; height: 100.0%;">Eastbound E Broadway @ Main St<br>Incidents within 250 m, 2021-2025: 1248</div>`)[0];
+                popup_5ecf71be56fecb12071071ad5ffc4e56.setContent(html_7b6d3dd51334879e60e03087153b6f84);
+            
+        
+
+        circle_marker_ddb9b964b76b674e7badd1baaa6f899b.bindPopup(popup_5ecf71be56fecb12071071ad5ffc4e56)
+        ;
+
+        
+    
+    
+            var circle_marker_376e5ed86ce107e92761f42cca381ade = L.circleMarker(
+                [49.262778, -123.099816],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.773136838036887, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_4f673e9d751493c5ce0fed7f2a37f126 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_88be3dd5a2f953a4da17ae3c48f90de0 = $(`<div id="html_88be3dd5a2f953a4da17ae3c48f90de0" style="width: 100.0%; height: 100.0%;">Eastbound E Broadway @ Kingsway<br>Incidents within 250 m, 2021-2025: 1242</div>`)[0];
+                popup_4f673e9d751493c5ce0fed7f2a37f126.setContent(html_88be3dd5a2f953a4da17ae3c48f90de0);
+            
+        
+
+        circle_marker_376e5ed86ce107e92761f42cca381ade.bindPopup(popup_4f673e9d751493c5ce0fed7f2a37f126)
+        ;
+
+        
+    
+    
+            var circle_marker_292aa3f1341bfc31005ea3abb47452f4 = L.circleMarker(
+                [49.263296, -123.099681],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.651081939689096, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_52710798aaa917c9872c582ce41aa046 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bf4e7c807d701351db30178e974d2eaa = $(`<div id="html_bf4e7c807d701351db30178e974d2eaa" style="width: 100.0%; height: 100.0%;">Westbound Kingsway @ E Broadway<br>Incidents within 250 m, 2021-2025: 1225</div>`)[0];
+                popup_52710798aaa917c9872c582ce41aa046.setContent(html_bf4e7c807d701351db30178e974d2eaa);
+            
+        
+
+        circle_marker_292aa3f1341bfc31005ea3abb47452f4.bindPopup(popup_52710798aaa917c9872c582ce41aa046)
+        ;
+
+        
+    
+    
+            var circle_marker_b76f64613a0c46f720f63fbe014306e5 = L.circleMarker(
+                [49.262551, -123.099412],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.43360650692077, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_7734a47585388be301755572c74b259e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c6e80babaca20d3cef5c1bbb48a7a171 = $(`<div id="html_c6e80babaca20d3cef5c1bbb48a7a171" style="width: 100.0%; height: 100.0%;">Eastbound Kingsway @ E Broadway<br>Incidents within 250 m, 2021-2025: 1195</div>`)[0];
+                popup_7734a47585388be301755572c74b259e.setContent(html_c6e80babaca20d3cef5c1bbb48a7a171);
+            
+        
+
+        circle_marker_b76f64613a0c46f720f63fbe014306e5.bindPopup(popup_7734a47585388be301755572c74b259e)
+        ;
+
+        
+    
+    
+            var circle_marker_4ca4e3916c3a3762642ffb2020e6ae38 = L.circleMarker(
+                [49.262926, -123.098697],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.020219189883434, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_9d489544a0b0595c222f2072e7d0df6e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1b9350231a42c4c741a6f1f1e45fbaf7 = $(`<div id="html_1b9350231a42c4c741a6f1f1e45fbaf7" style="width: 100.0%; height: 100.0%;">Westbound E Broadway @ Scotia St<br>Incidents within 250 m, 2021-2025: 1139</div>`)[0];
+                popup_9d489544a0b0595c222f2072e7d0df6e.setContent(html_1b9350231a42c4c741a6f1f1e45fbaf7);
+            
+        
+
+        circle_marker_4ca4e3916c3a3762642ffb2020e6ae38.bindPopup(popup_9d489544a0b0595c222f2072e7d0df6e)
+        ;
+
+        
+    
+    
+            var circle_marker_dfee020659701d626eed26ef6d232758 = L.circleMarker(
+                [49.26203, -123.099601],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.80971367954967, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_4018058b43eb63509f98a585163f3533 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0964d8f0342ee00e901a2b7037367dcd = $(`<div id="html_0964d8f0342ee00e901a2b7037367dcd" style="width: 100.0%; height: 100.0%;">Westbound E 10 Ave @ Kingsway<br>Incidents within 250 m, 2021-2025: 1111</div>`)[0];
+                popup_4018058b43eb63509f98a585163f3533.setContent(html_0964d8f0342ee00e901a2b7037367dcd);
+            
+        
+
+        circle_marker_dfee020659701d626eed26ef6d232758.bindPopup(popup_4018058b43eb63509f98a585163f3533)
+        ;
+
+        
+    
+    
+            var circle_marker_7b800ea5af947fad70fc0dbf94e15c9a = L.circleMarker(
+                [49.262719, -123.098055],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.703466117749954, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_adf4d82847bc20d67148e018fdbb6383 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d3f030363b49bc6a7d3e1575d4fd3b84 = $(`<div id="html_d3f030363b49bc6a7d3e1575d4fd3b84" style="width: 100.0%; height: 100.0%;">Eastbound E Broadway @ Kingsway<br>Incidents within 250 m, 2021-2025: 1097</div>`)[0];
+                popup_adf4d82847bc20d67148e018fdbb6383.setContent(html_d3f030363b49bc6a7d3e1575d4fd3b84);
+            
+        
+
+        circle_marker_7b800ea5af947fad70fc0dbf94e15c9a.bindPopup(popup_adf4d82847bc20d67148e018fdbb6383)
+        ;
+
+        
+    
+    
+            var circle_marker_3b4253953a9460758b85fbacc5c552dc = L.circleMarker(
+                [49.269368, -123.106978],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.61950939364785, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_1ac7d35bda259eb129be8a47ec0ea6bf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5095a0257894587c13754c11d1e9b0c2 = $(`<div id="html_5095a0257894587c13754c11d1e9b0c2" style="width: 100.0%; height: 100.0%;">Westbound W 2nd Ave @ Manitoba St<br>Incidents within 250 m, 2021-2025: 1086</div>`)[0];
+                popup_1ac7d35bda259eb129be8a47ec0ea6bf.setContent(html_5095a0257894587c13754c11d1e9b0c2);
+            
+        
+
+        circle_marker_3b4253953a9460758b85fbacc5c552dc.bindPopup(popup_1ac7d35bda259eb129be8a47ec0ea6bf)
+        ;
+
+        
+    
+    
+            var circle_marker_bafa5819815e3312ed9900fbd71da88e = L.circleMarker(
+                [49.269125, -123.104153],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.24807680927192, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_510e8cb17d80e0a2cb670fdd190d4835 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f98ad4085b195be6c136ccf615fcb505 = $(`<div id="html_f98ad4085b195be6c136ccf615fcb505" style="width: 100.0%; height: 100.0%;">Eastbound E 2nd Ave @ Ontario St<br>Incidents within 250 m, 2021-2025: 1038</div>`)[0];
+                popup_510e8cb17d80e0a2cb670fdd190d4835.setContent(html_f98ad4085b195be6c136ccf615fcb505);
+            
+        
+
+        circle_marker_bafa5819815e3312ed9900fbd71da88e.bindPopup(popup_510e8cb17d80e0a2cb670fdd190d4835)
+        ;
+
+        
+    
+    
+            var circle_marker_054b4de178cd1853fe546f3990f1f091 = L.circleMarker(
+                [49.262835, -123.096513],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.246718589442935, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_020f6ede24fd8bf1a87d126ac925dda3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c90f7f923d631d946a8f49f3c00b040b = $(`<div id="html_c90f7f923d631d946a8f49f3c00b040b" style="width: 100.0%; height: 100.0%;">Westbound E Broadway @ Prince Edward St<br>Incidents within 250 m, 2021-2025: 914</div>`)[0];
+                popup_020f6ede24fd8bf1a87d126ac925dda3.setContent(html_c90f7f923d631d946a8f49f3c00b040b);
+            
+        
+
+        circle_marker_054b4de178cd1853fe546f3990f1f091.bindPopup(popup_020f6ede24fd8bf1a87d126ac925dda3)
+        ;
+
+        
+    
+    
+            var circle_marker_88cdbea7ca61b45f5d9aa0fda21fe30e = L.circleMarker(
+                [49.263233, -123.100792],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.858095631013647, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_39f6e8977ec12b78c43e72d31089ff46 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fe79ff294e3699bb94ab6d2256207915 = $(`<div id="html_fe79ff294e3699bb94ab6d2256207915" style="width: 100.0%; height: 100.0%;">Northbound Main St @ E Broadway<br>Incidents within 250 m, 2021-2025: 868</div>`)[0];
+                popup_39f6e8977ec12b78c43e72d31089ff46.setContent(html_fe79ff294e3699bb94ab6d2256207915);
+            
+        
+
+        circle_marker_88cdbea7ca61b45f5d9aa0fda21fe30e.bindPopup(popup_39f6e8977ec12b78c43e72d31089ff46)
+        ;
+
+        
+    
+    
+            var circle_marker_e775767d8701c3d9d640f1d2aa0ddc26 = L.circleMarker(
+                [49.263792, -123.100509],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.823820854957889, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_b4d70a0ff2a3a8001b0c4d07c6ba9102 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d1caf66aa8d84b390601459a89e06a12 = $(`<div id="html_d1caf66aa8d84b390601459a89e06a12" style="width: 100.0%; height: 100.0%;">Eastbound Kingsway @ Main St<br>Incidents within 250 m, 2021-2025: 864</div>`)[0];
+                popup_b4d70a0ff2a3a8001b0c4d07c6ba9102.setContent(html_d1caf66aa8d84b390601459a89e06a12);
+            
+        
+
+        circle_marker_e775767d8701c3d9d640f1d2aa0ddc26.bindPopup(popup_b4d70a0ff2a3a8001b0c4d07c6ba9102)
+        ;
+
+        
+    
+    
+            var circle_marker_cdb3c85eadf50b69b2cf2d911c43c2ff = L.circleMarker(
+                [49.262444, -123.101161],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.685921849786435, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_0a7c75c685698192ce9020bb98fcfc23 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f7ebe9952df48c85c4a996e49bc742c2 = $(`<div id="html_f7ebe9952df48c85c4a996e49bc742c2" style="width: 100.0%; height: 100.0%;">Southbound Main St @ E Broadway<br>Incidents within 250 m, 2021-2025: 848</div>`)[0];
+                popup_0a7c75c685698192ce9020bb98fcfc23.setContent(html_f7ebe9952df48c85c4a996e49bc742c2);
+            
+        
+
+        circle_marker_cdb3c85eadf50b69b2cf2d911c43c2ff.bindPopup(popup_0a7c75c685698192ce9020bb98fcfc23)
+        ;
+
+        
+    
+    
+            var circle_marker_d25f3806cb9d2defc7f4df14951db42d = L.circleMarker(
+                [49.270621, -123.100821],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.520465923510795, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_9d2dd5e92a52346a9955462ce1c04345 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c655643471ccb65eefb608856a5432b9 = $(`<div id="html_c655643471ccb65eefb608856a5432b9" style="width: 100.0%; height: 100.0%;">Southbound Main St @ Switchmen St<br>Incidents within 250 m, 2021-2025: 829</div>`)[0];
+                popup_9d2dd5e92a52346a9955462ce1c04345.setContent(html_c655643471ccb65eefb608856a5432b9);
+            
+        
+
+        circle_marker_d25f3806cb9d2defc7f4df14951db42d.bindPopup(popup_9d2dd5e92a52346a9955462ce1c04345)
+        ;
+
+        
+    
+    
+            var circle_marker_2a3d87a9b1ffe54476548294598bc5b0 = L.circleMarker(
+                [49.262454, -123.095524],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.379658079175194, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_b8a760dcc5339f5e8285e292cc5fbb60 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_26233b017a722e1bf29d947a0ab69c2c = $(`<div id="html_26233b017a722e1bf29d947a0ab69c2c" style="width: 100.0%; height: 100.0%;">Eastbound E Broadway @ Prince Edward St<br>Incidents within 250 m, 2021-2025: 813</div>`)[0];
+                popup_b8a760dcc5339f5e8285e292cc5fbb60.setContent(html_26233b017a722e1bf29d947a0ab69c2c);
+            
+        
+
+        circle_marker_2a3d87a9b1ffe54476548294598bc5b0.bindPopup(popup_b8a760dcc5339f5e8285e292cc5fbb60)
+        ;
+
+        
+    
+    
+            var circle_marker_9f4ffcfac03ebfee99a0c10c46b824a8 = L.circleMarker(
+                [49.269283, -123.101217],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.273140626806741, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_02070ac94724ace1d0d63887a8378b62 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_77c74530296a52f54efaefbadb993689 = $(`<div id="html_77c74530296a52f54efaefbadb993689" style="width: 100.0%; height: 100.0%;">Westbound E 2nd Ave @ Main St<br>Incidents within 250 m, 2021-2025: 801</div>`)[0];
+                popup_02070ac94724ace1d0d63887a8378b62.setContent(html_77c74530296a52f54efaefbadb993689);
+            
+        
+
+        circle_marker_9f4ffcfac03ebfee99a0c10c46b824a8.bindPopup(popup_02070ac94724ace1d0d63887a8378b62)
+        ;
+
+        
+    
+    
+            var circle_marker_ccc9efbf5a3d226aadf192e1c592956c = L.circleMarker(
+                [49.268688, -123.100898],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.93046314622052, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_a0eb09def5b6e4f5efa6d5ce0a98ae94 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7329a37fde085d0e2bd0b63cf66201a9 = $(`<div id="html_7329a37fde085d0e2bd0b63cf66201a9" style="width: 100.0%; height: 100.0%;">Southbound Main St @ E 2nd Ave<br>Incidents within 250 m, 2021-2025: 763</div>`)[0];
+                popup_a0eb09def5b6e4f5efa6d5ce0a98ae94.setContent(html_7329a37fde085d0e2bd0b63cf66201a9);
+            
+        
+
+        circle_marker_ccc9efbf5a3d226aadf192e1c592956c.bindPopup(popup_a0eb09def5b6e4f5efa6d5ce0a98ae94)
+        ;
+
+        
+    
+    
+            var circle_marker_9d57d55142c5200a6b0607816bc64605 = L.circleMarker(
+                [49.263072, -123.103772],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.01488698517948, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_62532f1bc27919f9044fe20acd40271b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_34ee3f090b1cd5ce4a94e07c6d9fc012 = $(`<div id="html_34ee3f090b1cd5ce4a94e07c6d9fc012" style="width: 100.0%; height: 100.0%;">Westbound W Broadway @ Quebec St<br>Incidents within 250 m, 2021-2025: 666</div>`)[0];
+                popup_62532f1bc27919f9044fe20acd40271b.setContent(html_34ee3f090b1cd5ce4a94e07c6d9fc012);
+            
+        
+
+        circle_marker_9d57d55142c5200a6b0607816bc64605.bindPopup(popup_62532f1bc27919f9044fe20acd40271b)
+        ;
+
+        
+    
+    
+            var circle_marker_07948454166e274f4bdd7794932cc584 = L.circleMarker(
+                [49.260528, -123.100888],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.01488698517948, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_82784279c8fc2975b67335f8494179aa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1040cb460e890ec13c06ce358fc15081 = $(`<div id="html_1040cb460e890ec13c06ce358fc15081" style="width: 100.0%; height: 100.0%;">Northbound Main St @ E 12 Ave<br>Incidents within 250 m, 2021-2025: 666</div>`)[0];
+                popup_82784279c8fc2975b67335f8494179aa.setContent(html_1040cb460e890ec13c06ce358fc15081);
+            
+        
+
+        circle_marker_07948454166e274f4bdd7794932cc584.bindPopup(popup_82784279c8fc2975b67335f8494179aa)
+        ;
+
+        
+    
+    
+            var circle_marker_11455260de928d4d607ca26fa44e9b15 = L.circleMarker(
+                [49.268312, -123.099412],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.88723883752805, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_5955bbcb85a94ece13e6db664986a1c5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_554969d86f2a87bf018327768576b3c7 = $(`<div id="html_554969d86f2a87bf018327768576b3c7" style="width: 100.0%; height: 100.0%;">Eastbound E 2nd Ave @ Lorne St<br>Incidents within 250 m, 2021-2025: 653</div>`)[0];
+                popup_5955bbcb85a94ece13e6db664986a1c5.setContent(html_554969d86f2a87bf018327768576b3c7);
+            
+        
+
+        circle_marker_11455260de928d4d607ca26fa44e9b15.bindPopup(popup_5955bbcb85a94ece13e6db664986a1c5)
+        ;
+
+        
+    
+    
+            var circle_marker_b715fa901774169a061f8568542ced23 = L.circleMarker(
+                [49.265339, -123.100685],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.758313621869798, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_a33d9622b3d25dceab3fdc8607545765 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a1c209a062528fde3baca3468794fc44 = $(`<div id="html_a1c209a062528fde3baca3468794fc44" style="width: 100.0%; height: 100.0%;">Northbound Main St @ E 6th Ave<br>Incidents within 250 m, 2021-2025: 640</div>`)[0];
+                popup_a33d9622b3d25dceab3fdc8607545765.setContent(html_a1c209a062528fde3baca3468794fc44);
+            
+        
+
+        circle_marker_b715fa901774169a061f8568542ced23.bindPopup(popup_a33d9622b3d25dceab3fdc8607545765)
+        ;
+
+        
+    
+    
+            var circle_marker_3af3f52a0323841cfa090415c0610a02 = L.circleMarker(
+                [49.259888, -123.10127],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.3325782198668, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_dc0b51d09e8b5accca44fca37069bd96 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b4c0fdefa485bc647da9c90db9a05133 = $(`<div id="html_b4c0fdefa485bc647da9c90db9a05133" style="width: 100.0%; height: 100.0%;">Southbound Main St @ E 12 Ave<br>Incidents within 250 m, 2021-2025: 598</div>`)[0];
+                popup_dc0b51d09e8b5accca44fca37069bd96.setContent(html_b4c0fdefa485bc647da9c90db9a05133);
+            
+        
+
+        circle_marker_3af3f52a0323841cfa090415c0610a02.bindPopup(popup_dc0b51d09e8b5accca44fca37069bd96)
+        ;
+
+        
+    
+    
+            var circle_marker_070639355250b1a7a9be688da56d6847 = L.circleMarker(
+                [49.263095, -123.104676],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.311937907125008, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_6afd9288e8d70ebea89c2d981256d383 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f95cef9d60a99214e4a8a41a077260c4 = $(`<div id="html_f95cef9d60a99214e4a8a41a077260c4" style="width: 100.0%; height: 100.0%;">Westbound E Broadway @ Ontario St<br>Incidents within 250 m, 2021-2025: 596</div>`)[0];
+                popup_6afd9288e8d70ebea89c2d981256d383.setContent(html_f95cef9d60a99214e4a8a41a077260c4);
+            
+        
+
+        circle_marker_070639355250b1a7a9be688da56d6847.bindPopup(popup_6afd9288e8d70ebea89c2d981256d383)
+        ;
+
+        
+    
+    
+            var circle_marker_16065cea521ba9c9527db0896a1fcc19 = L.circleMarker(
+                [49.265849, -123.100989],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.966233803711454, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_06f6aeeeb5e3bb7a80282ac0eaf1bb8a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ce3b27205c1383935b4467d15f1e01e5 = $(`<div id="html_ce3b27205c1383935b4467d15f1e01e5" style="width: 100.0%; height: 100.0%;">Southbound Main St @ E 5th Ave<br>Incidents within 250 m, 2021-2025: 563</div>`)[0];
+                popup_06f6aeeeb5e3bb7a80282ac0eaf1bb8a.setContent(html_ce3b27205c1383935b4467d15f1e01e5);
+            
+        
+
+        circle_marker_16065cea521ba9c9527db0896a1fcc19.bindPopup(popup_06f6aeeeb5e3bb7a80282ac0eaf1bb8a)
+        ;
+
+        
+    
+    
+            var circle_marker_242439a67f73de2632b13ad2b9fe3aba = L.circleMarker(
+                [49.258782, -123.100989],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.912979272394821, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_b087eb26406230ff98d33d6914168456 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aa23426b8b8bb4e1137e7e49e0df3f69 = $(`<div id="html_aa23426b8b8bb4e1137e7e49e0df3f69" style="width: 100.0%; height: 100.0%;">Northbound Main St @ E 14 Ave<br>Incidents within 250 m, 2021-2025: 558</div>`)[0];
+                popup_b087eb26406230ff98d33d6914168456.setContent(html_aa23426b8b8bb4e1137e7e49e0df3f69);
+            
+        
+
+        circle_marker_242439a67f73de2632b13ad2b9fe3aba.bindPopup(popup_b087eb26406230ff98d33d6914168456)
+        ;
+
+        
+    
+    
+            var circle_marker_68e5826d7686959d93330975898876fe = L.circleMarker(
+                [49.266106, -123.100973],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.870203625214112, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_63c5db2769b7e87aab764d020ab2e557 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3ad6c4176ad4b8dad95d2694ff5855c4 = $(`<div id="html_3ad6c4176ad4b8dad95d2694ff5855c4" style="width: 100.0%; height: 100.0%;">Southbound Main St @ E 5th Ave<br>Incidents within 250 m, 2021-2025: 554</div>`)[0];
+                popup_63c5db2769b7e87aab764d020ab2e557.setContent(html_3ad6c4176ad4b8dad95d2694ff5855c4);
+            
+        
+
+        circle_marker_68e5826d7686959d93330975898876fe.bindPopup(popup_63c5db2769b7e87aab764d020ab2e557)
+        ;
+
+        
+    
+    
+            var circle_marker_a95d6185faea046d7f47e58d78e30ebc = L.circleMarker(
+                [49.266719, -123.100662],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.73010552904548, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_cbf6f93b225dd5757a62ded32770d434 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b0b80248bc2b5b428868d68d88b1d9ea = $(`<div id="html_b0b80248bc2b5b428868d68d88b1d9ea" style="width: 100.0%; height: 100.0%;">Northbound Main St @ E 5th Ave<br>Incidents within 250 m, 2021-2025: 541</div>`)[0];
+                popup_cbf6f93b225dd5757a62ded32770d434.setContent(html_b0b80248bc2b5b428868d68d88b1d9ea);
+            
+        
+
+        circle_marker_a95d6185faea046d7f47e58d78e30ebc.bindPopup(popup_cbf6f93b225dd5757a62ded32770d434)
+        ;
+
+        
+    
+    
+            var circle_marker_8e300a8a77dbd4750bd926f0e3b4996b = L.circleMarker(
+                [49.269029, -123.109733],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.4558716045377, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_e2fc43c02641a2c2ac7e210c2fbbe570 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0cdcadcaa75893f56cb28c48ae143764 = $(`<div id="html_0cdcadcaa75893f56cb28c48ae143764" style="width: 100.0%; height: 100.0%;">Eastbound W 2nd Ave @ Columbia St<br>Incidents within 250 m, 2021-2025: 516</div>`)[0];
+                popup_e2fc43c02641a2c2ac7e210c2fbbe570.setContent(html_0cdcadcaa75893f56cb28c48ae143764);
+            
+        
+
+        circle_marker_8e300a8a77dbd4750bd926f0e3b4996b.bindPopup(popup_e2fc43c02641a2c2ac7e210c2fbbe570)
+        ;
+
+        
+    
+    
+            var circle_marker_82f8d304c34acfc4b0827d0ee2e4fec9 = L.circleMarker(
+                [49.263212, -123.109868],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.2881338279593, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_be3140dc5d428e0dd9faeda55c0ddbab = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2f001930cdc7f8fe3ea1b49030a4a511 = $(`<div id="html_2f001930cdc7f8fe3ea1b49030a4a511" style="width: 100.0%; height: 100.0%;">Westbound W Broadway @ Columbia St<br>Incidents within 250 m, 2021-2025: 501</div>`)[0];
+                popup_be3140dc5d428e0dd9faeda55c0ddbab.setContent(html_2f001930cdc7f8fe3ea1b49030a4a511);
+            
+        
+
+        circle_marker_82f8d304c34acfc4b0827d0ee2e4fec9.bindPopup(popup_be3140dc5d428e0dd9faeda55c0ddbab)
+        ;
+
+        
+    
+    
+            var circle_marker_6780ac02e187db63c50634181a9d05f1 = L.circleMarker(
+                [49.260192, -123.097102],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.8866997393091, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_4b66721cdc6d44b8c7211747c0e01d1d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d5ea2f5192d1e533fc6b7ba3560243de = $(`<div id="html_d5ea2f5192d1e533fc6b7ba3560243de" style="width: 100.0%; height: 100.0%;">Eastbound Kingsway @ E 12 Ave<br>Incidents within 250 m, 2021-2025: 466</div>`)[0];
+                popup_4b66721cdc6d44b8c7211747c0e01d1d.setContent(html_d5ea2f5192d1e533fc6b7ba3560243de);
+            
+        
+
+        circle_marker_6780ac02e187db63c50634181a9d05f1.bindPopup(popup_4b66721cdc6d44b8c7211747c0e01d1d)
+        ;
+
+        
+    
+    
+            var circle_marker_5906fbaba55a04acf19eb210f480fb55 = L.circleMarker(
+                [49.258082, -123.101305],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.86331260222413, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_a7f80fa5b0b26326396e05bd9e023942 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5aeb7dddf4bea8056069f2fb2dc7cfa9 = $(`<div id="html_5aeb7dddf4bea8056069f2fb2dc7cfa9" style="width: 100.0%; height: 100.0%;">Southbound Main St @ E 14 Ave<br>Incidents within 250 m, 2021-2025: 464</div>`)[0];
+                popup_a7f80fa5b0b26326396e05bd9e023942.setContent(html_5aeb7dddf4bea8056069f2fb2dc7cfa9);
+            
+        
+
+        circle_marker_5906fbaba55a04acf19eb210f480fb55.bindPopup(popup_a7f80fa5b0b26326396e05bd9e023942)
+        ;
+
+        
+    
+    
+            var circle_marker_e6ee4e95a1560784eb25631aab2dd494 = L.circleMarker(
+                [49.262968, -123.10637],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.79284712821172, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_f165d5417d7fdeb05ad6baf823b94d64 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1f86a58e67847952e4d2abf5c78cf2fe = $(`<div id="html_1f86a58e67847952e4d2abf5c78cf2fe" style="width: 100.0%; height: 100.0%;">Eastbound W Broadway @ Manitoba St<br>Incidents within 250 m, 2021-2025: 458</div>`)[0];
+                popup_f165d5417d7fdeb05ad6baf823b94d64.setContent(html_1f86a58e67847952e4d2abf5c78cf2fe);
+            
+        
+
+        circle_marker_e6ee4e95a1560784eb25631aab2dd494.bindPopup(popup_f165d5417d7fdeb05ad6baf823b94d64)
+        ;
+
+        
+    
+    
+            var circle_marker_017598e704afedb6ad65bd54855cf6cf = L.circleMarker(
+                [49.26302, -123.10905],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.781058105438092, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_57abb59071a9bcd0a013d8969c4af5d0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fc8997e30c089407f55164bf2f556074 = $(`<div id="html_fc8997e30c089407f55164bf2f556074" style="width: 100.0%; height: 100.0%;">Eastbound W Broadway @ Columbia St<br>Incidents within 250 m, 2021-2025: 457</div>`)[0];
+                popup_57abb59071a9bcd0a013d8969c4af5d0.setContent(html_fc8997e30c089407f55164bf2f556074);
+            
+        
+
+        circle_marker_017598e704afedb6ad65bd54855cf6cf.bindPopup(popup_57abb59071a9bcd0a013d8969c4af5d0)
+        ;
+
+        
+    
+    
+            var circle_marker_4ded343ad3b6d3e617bd38209d005229 = L.circleMarker(
+                [49.26817, -123.111966],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.506260176207965, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_7a7b5b9d16a845b9a974730729da0f4b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3ecfa6ad5810e2e621d49c8da83c51d1 = $(`<div id="html_3ecfa6ad5810e2e621d49c8da83c51d1" style="width: 100.0%; height: 100.0%;">Westbound W 2nd Ave @ Crowe St<br>Incidents within 250 m, 2021-2025: 434</div>`)[0];
+                popup_7a7b5b9d16a845b9a974730729da0f4b.setContent(html_3ecfa6ad5810e2e621d49c8da83c51d1);
+            
+        
+
+        circle_marker_4ded343ad3b6d3e617bd38209d005229.bindPopup(popup_7a7b5b9d16a845b9a974730729da0f4b)
+        ;
+
+        
+    
+    
+            var circle_marker_c4d5dccbc1cee5a33005e1081a0fa770 = L.circleMarker(
+                [49.262593, -123.09009],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.457732156147001, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_40edafab0ee9a4dae7bfe5f647804af7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_068f6e4561981da8cb72189f0cac39f3 = $(`<div id="html_068f6e4561981da8cb72189f0cac39f3" style="width: 100.0%; height: 100.0%;">Westbound E Broadway @ Fraser St<br>Incidents within 250 m, 2021-2025: 430</div>`)[0];
+                popup_40edafab0ee9a4dae7bfe5f647804af7.setContent(html_068f6e4561981da8cb72189f0cac39f3);
+            
+        
+
+        circle_marker_c4d5dccbc1cee5a33005e1081a0fa770.bindPopup(popup_40edafab0ee9a4dae7bfe5f647804af7)
+        ;
+
+        
+    
+    
+            var circle_marker_e11484113cfca9716f20ee808447cbfb = L.circleMarker(
+                [49.260171, -123.096663],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.445564924387545, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_164d954195b9c7d4cf0666e543b1b933 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8db9c1352bfc48eea5ee3cfbd31d8605 = $(`<div id="html_8db9c1352bfc48eea5ee3cfbd31d8605" style="width: 100.0%; height: 100.0%;">Westbound Kingsway @ E 12 Ave<br>Incidents within 250 m, 2021-2025: 429</div>`)[0];
+                popup_164d954195b9c7d4cf0666e543b1b933.setContent(html_8db9c1352bfc48eea5ee3cfbd31d8605);
+            
+        
+
+        circle_marker_e11484113cfca9716f20ee808447cbfb.bindPopup(popup_164d954195b9c7d4cf0666e543b1b933)
+        ;
+
+        
+    
+    
+            var circle_marker_e4e053bec7a8f490761f1896f5e1c815 = L.circleMarker(
+                [49.262402, -123.092514],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.359994197333613, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_a0b7510ac1ee80432c4969a975d1414e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b046b55277390b729669b6e9d5208453 = $(`<div id="html_b046b55277390b729669b6e9d5208453" style="width: 100.0%; height: 100.0%;">Eastbound E Broadway @ St. George St<br>Incidents within 250 m, 2021-2025: 422</div>`)[0];
+                popup_a0b7510ac1ee80432c4969a975d1414e.setContent(html_b046b55277390b729669b6e9d5208453);
+            
+        
+
+        circle_marker_e4e053bec7a8f490761f1896f5e1c815.bindPopup(popup_a0b7510ac1ee80432c4969a975d1414e)
+        ;
+
+        
+    
+    
+            var circle_marker_636189e5fd767fa1956c7e81ca1bec67 = L.circleMarker(
+                [49.262606, -123.09356],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.199172583463977, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_89713dc6d72da13c5ed90b79da7fea7c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_52e011a20ad42d8c27ae6bb24c8058f6 = $(`<div id="html_52e011a20ad42d8c27ae6bb24c8058f6" style="width: 100.0%; height: 100.0%;">Westbound E Broadway @ Guelph St<br>Incidents within 250 m, 2021-2025: 409</div>`)[0];
+                popup_89713dc6d72da13c5ed90b79da7fea7c.setContent(html_52e011a20ad42d8c27ae6bb24c8058f6);
+            
+        
+
+        circle_marker_636189e5fd767fa1956c7e81ca1bec67.bindPopup(popup_89713dc6d72da13c5ed90b79da7fea7c)
+        ;
+
+        
+    
+    
+            var circle_marker_a68b8f846c2e5d387a4c80ddb04024ce = L.circleMarker(
+                [49.261837, -123.08903],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.739971869729471, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_8eaa77407370e42729f6d48cbfb1f38d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f5c70ec2c35602a19eb2a9c72cc2b722 = $(`<div id="html_f5c70ec2c35602a19eb2a9c72cc2b722" style="width: 100.0%; height: 100.0%;">Northbound Fraser St @ E 10 Ave<br>Incidents within 250 m, 2021-2025: 373</div>`)[0];
+                popup_8eaa77407370e42729f6d48cbfb1f38d.setContent(html_f5c70ec2c35602a19eb2a9c72cc2b722);
+            
+        
+
+        circle_marker_a68b8f846c2e5d387a4c80ddb04024ce.bindPopup(popup_8eaa77407370e42729f6d48cbfb1f38d)
+        ;
+
+        
+    
+    
+            var circle_marker_e8e090fd8e57c9e9549effff344aa26f = L.circleMarker(
+                [49.262021, -123.089232],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.726906844573241, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_61797a88dbb5584402c60fb0767612b0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_390da88edb023f2b97606dad5925156d = $(`<div id="html_390da88edb023f2b97606dad5925156d" style="width: 100.0%; height: 100.0%;">Southbound Fraser St @ E Broadway<br>Incidents within 250 m, 2021-2025: 372</div>`)[0];
+                popup_61797a88dbb5584402c60fb0767612b0.setContent(html_390da88edb023f2b97606dad5925156d);
+            
+        
+
+        circle_marker_e8e090fd8e57c9e9549effff344aa26f.bindPopup(popup_61797a88dbb5584402c60fb0767612b0)
+        ;
+
+        
+    
+    
+            var circle_marker_8375846b1b1c98c7d59008bdba4613ea = L.circleMarker(
+                [49.262579, -123.087643],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.674470307078488, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_110c5652400699c81a0471f92c2bd3c4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_de27cfbf45a3d32c27e0ba42deca325f = $(`<div id="html_de27cfbf45a3d32c27e0ba42deca325f" style="width: 100.0%; height: 100.0%;">Westbound E Broadway @ Prince Albert St<br>Incidents within 250 m, 2021-2025: 368</div>`)[0];
+                popup_110c5652400699c81a0471f92c2bd3c4.setContent(html_de27cfbf45a3d32c27e0ba42deca325f);
+            
+        
+
+        circle_marker_8375846b1b1c98c7d59008bdba4613ea.bindPopup(popup_110c5652400699c81a0471f92c2bd3c4)
+        ;
+
+        
+    
+    
+            var circle_marker_a4aa97b25ab458b36e8cf28c509a7493 = L.circleMarker(
+                [49.26236, -123.088379],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.661316704384953, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_2fd8f472893dbb3fbf51547a68c7c110 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_67a9c02a96c4e4dc595f15d3259ee0f2 = $(`<div id="html_67a9c02a96c4e4dc595f15d3259ee0f2" style="width: 100.0%; height: 100.0%;">Eastbound E Broadway  @ Fraser St<br>Incidents within 250 m, 2021-2025: 367</div>`)[0];
+                popup_2fd8f472893dbb3fbf51547a68c7c110.setContent(html_67a9c02a96c4e4dc595f15d3259ee0f2);
+            
+        
+
+        circle_marker_a4aa97b25ab458b36e8cf28c509a7493.bindPopup(popup_2fd8f472893dbb3fbf51547a68c7c110)
+        ;
+
+        
+    
+    
+            var circle_marker_7bba27518e78fba7c8fd44c390544f43 = L.circleMarker(
+                [49.256943, -123.101068],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.299139123559039, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_48df4b6cad6f54b215ba19c386d5a7ff = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_33430a24c1b9274308518cab47582d0d = $(`<div id="html_33430a24c1b9274308518cab47582d0d" style="width: 100.0%; height: 100.0%;">Northbound Main St @ E 16 Ave<br>Incidents within 250 m, 2021-2025: 340</div>`)[0];
+                popup_48df4b6cad6f54b215ba19c386d5a7ff.setContent(html_33430a24c1b9274308518cab47582d0d);
+            
+        
+
+        circle_marker_7bba27518e78fba7c8fd44c390544f43.bindPopup(popup_48df4b6cad6f54b215ba19c386d5a7ff)
+        ;
+
+        
+    
+    
+            var circle_marker_ce5a2b4ba27cfadabe597b90c0fd5039 = L.circleMarker(
+                [49.262351, -123.084744],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.76408857525489, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_17af6fe63f16cc488c8a530fd3b8d681 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_38e55da0eacf0afa0332c6f248bf0ec5 = $(`<div id="html_38e55da0eacf0afa0332c6f248bf0ec5" style="width: 100.0%; height: 100.0%;">Eastbound E Broadway @ St. Catherines St<br>Incidents within 250 m, 2021-2025: 302</div>`)[0];
+                popup_17af6fe63f16cc488c8a530fd3b8d681.setContent(html_38e55da0eacf0afa0332c6f248bf0ec5);
+            
+        
+
+        circle_marker_ce5a2b4ba27cfadabe597b90c0fd5039.bindPopup(popup_17af6fe63f16cc488c8a530fd3b8d681)
+        ;
+
+        
+    
+    
+            var circle_marker_2903eb85d5c708e0fcd69d3ceb15c440 = L.circleMarker(
+                [49.258948, -123.095429],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.617766297234871, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_2d1f683597914423c277416765e1be24 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_520f139a293775d9d73e2a0521ec1b30 = $(`<div id="html_520f139a293775d9d73e2a0521ec1b30" style="width: 100.0%; height: 100.0%;">Eastbound Kingsway @ E 13 Ave<br>Incidents within 250 m, 2021-2025: 292</div>`)[0];
+                popup_2d1f683597914423c277416765e1be24.setContent(html_520f139a293775d9d73e2a0521ec1b30);
+            
+        
+
+        circle_marker_2903eb85d5c708e0fcd69d3ceb15c440.bindPopup(popup_2d1f683597914423c277416765e1be24)
+        ;
+
+        
+    
+    
+            var circle_marker_a73f6a216f90ec70a8d444681bf04b95 = L.circleMarker(
+                [49.266743, -123.095812],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.408638552829984, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_4b092e694db0d1366b560e748417334f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_50e7b1a95c5ed4a54a123e5e43cd1004 = $(`<div id="html_50e7b1a95c5ed4a54a123e5e43cd1004" style="width: 100.0%; height: 100.0%;">Eastbound Great Northern Way @ Brunswick St<br>Incidents within 250 m, 2021-2025: 278</div>`)[0];
+                popup_4b092e694db0d1366b560e748417334f.setContent(html_50e7b1a95c5ed4a54a123e5e43cd1004);
+            
+        
+
+        circle_marker_a73f6a216f90ec70a8d444681bf04b95.bindPopup(popup_4b092e694db0d1366b560e748417334f)
+        ;
+
+        
+    
+    
+            var circle_marker_38bade20d13cd567b7858b207878330b = L.circleMarker(
+                [49.262497, -123.080761],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.256018998947534, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_a452b0e49797a7163541e88f61fdaa82 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_50c4feb3bf821ddbdba7b9a5c0416800 = $(`<div id="html_50c4feb3bf821ddbdba7b9a5c0416800" style="width: 100.0%; height: 100.0%;">Westbound E Broadway @ Glen Dr<br>Incidents within 250 m, 2021-2025: 268</div>`)[0];
+                popup_a452b0e49797a7163541e88f61fdaa82.setContent(html_50c4feb3bf821ddbdba7b9a5c0416800);
+            
+        
+
+        circle_marker_38bade20d13cd567b7858b207878330b.bindPopup(popup_a452b0e49797a7163541e88f61fdaa82)
+        ;
+
+        
+    
+    
+            var circle_marker_1a4e4575eadaccbf807b16bf78d542f2 = L.circleMarker(
+                [49.262532, -123.083724],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.225155268488944, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_190346fd2dee7b972cc5e2da4e0865d3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_93c28cc788ee34f89b7b5b1e336389eb = $(`<div id="html_93c28cc788ee34f89b7b5b1e336389eb" style="width: 100.0%; height: 100.0%;">Westbound E Broadway @ Windsor St<br>Incidents within 250 m, 2021-2025: 266</div>`)[0];
+                popup_190346fd2dee7b972cc5e2da4e0865d3.setContent(html_93c28cc788ee34f89b7b5b1e336389eb);
+            
+        
+
+        circle_marker_1a4e4575eadaccbf807b16bf78d542f2.bindPopup(popup_190346fd2dee7b972cc5e2da4e0865d3)
+        ;
+
+        
+    
+    
+            var circle_marker_6312ee1a31171edd6fc1d82e3d5c45f4 = L.circleMarker(
+                [49.262322, -123.080869],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.209679892092982, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_bed328eda4f5978730d9f1416a93a876 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fc95d485ce125b9674f7ba6a57c2ba56 = $(`<div id="html_fc95d485ce125b9674f7ba6a57c2ba56" style="width: 100.0%; height: 100.0%;">Eastbound E Broadway @ Glen Dr<br>Incidents within 250 m, 2021-2025: 265</div>`)[0];
+                popup_bed328eda4f5978730d9f1416a93a876.setContent(html_fc95d485ce125b9674f7ba6a57c2ba56);
+            
+        
+
+        circle_marker_6312ee1a31171edd6fc1d82e3d5c45f4.bindPopup(popup_bed328eda4f5978730d9f1416a93a876)
+        ;
+
+        
+    
+    
+            var circle_marker_028c6605db106c172a65bbaad9114fa4 = L.circleMarker(
+                [49.26032, -123.089275],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.147484451668099, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_c7417cf902a25fa514f74db020be6065 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0494c88bf7a0e1039f1d8e3e24a1b897 = $(`<div id="html_0494c88bf7a0e1039f1d8e3e24a1b897" style="width: 100.0%; height: 100.0%;">Southbound Fraser St @ E 11 Ave<br>Incidents within 250 m, 2021-2025: 261</div>`)[0];
+                popup_c7417cf902a25fa514f74db020be6065.setContent(html_0494c88bf7a0e1039f1d8e3e24a1b897);
+            
+        
+
+        circle_marker_028c6605db106c172a65bbaad9114fa4.bindPopup(popup_c7417cf902a25fa514f74db020be6065)
+        ;
+
+        
+    
+    
+            var circle_marker_890c43371b1d789b52725a574bd613b1 = L.circleMarker(
+                [49.258479, -123.089284],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.4119104274789445, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_84670094874d9302dd4cc0d3a71c5cb9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ac729d23ee2dae987b55ef7ec3b85fa4 = $(`<div id="html_ac729d23ee2dae987b55ef7ec3b85fa4" style="width: 100.0%; height: 100.0%;">Southbound Fraser St @ E 13 Ave<br>Incidents within 250 m, 2021-2025: 216</div>`)[0];
+                popup_84670094874d9302dd4cc0d3a71c5cb9.setContent(html_ac729d23ee2dae987b55ef7ec3b85fa4);
+            
+        
+
+        circle_marker_890c43371b1d789b52725a574bd613b1.bindPopup(popup_84670094874d9302dd4cc0d3a71c5cb9)
+        ;
+
+        
+    
+    
+            var circle_marker_4145394708a9e1bb2b8334763c6b839a = L.circleMarker(
+                [49.260077, -123.089055],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.342960924893218, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_c43f4a222534cad882b4a94f03f5469b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d02cfb9afa6e017cbd546cfb7ead7bc4 = $(`<div id="html_d02cfb9afa6e017cbd546cfb7ead7bc4" style="width: 100.0%; height: 100.0%;">Northbound Fraser St @ E 12 Ave<br>Incidents within 250 m, 2021-2025: 212</div>`)[0];
+                popup_c43f4a222534cad882b4a94f03f5469b.setContent(html_d02cfb9afa6e017cbd546cfb7ead7bc4);
+            
+        
+
+        circle_marker_4145394708a9e1bb2b8334763c6b839a.bindPopup(popup_c43f4a222534cad882b4a94f03f5469b)
+        ;
+
+        
+    
+    
+            var circle_marker_7d61c2388606a8837b138b0939987e1b = L.circleMarker(
+                [49.258292, -123.089096],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.167685996425387, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_c264238597cb9dbd4e24b066e58f133d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1f5c87636cabd51a24f6e57b6c934bc2 = $(`<div id="html_1f5c87636cabd51a24f6e57b6c934bc2" style="width: 100.0%; height: 100.0%;">Northbound Fraser St @ E 14 Ave<br>Incidents within 250 m, 2021-2025: 202</div>`)[0];
+                popup_c264238597cb9dbd4e24b066e58f133d.setContent(html_1f5c87636cabd51a24f6e57b6c934bc2);
+            
+        
+
+        circle_marker_7d61c2388606a8837b138b0939987e1b.bindPopup(popup_c264238597cb9dbd4e24b066e58f133d)
+        ;
+
+        
+    
+    
+            var circle_marker_cc7b3269056f58e7bd468bea6450d7d3 = L.circleMarker(
+                [49.262499, -123.078554],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.1499221872155365, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_58e1f756354aedb426690a04e963f725 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_30aa9c909347c0beb5ccfa405d2c01e1 = $(`<div id="html_30aa9c909347c0beb5ccfa405d2c01e1" style="width: 100.0%; height: 100.0%;">Westbound E Broadway @ Clark Dr<br>Incidents within 250 m, 2021-2025: 201</div>`)[0];
+                popup_58e1f756354aedb426690a04e963f725.setContent(html_30aa9c909347c0beb5ccfa405d2c01e1);
+            
+        
+
+        circle_marker_cc7b3269056f58e7bd468bea6450d7d3.bindPopup(popup_58e1f756354aedb426690a04e963f725)
+        ;
+
+        
+    
+    
+            var circle_marker_7c9dccf2ca7895ece7c19bca777c2fe3 = L.circleMarker(
+                [49.25817, -123.093585],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.652393197948811, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_c799b5185d1cf3b46749069e29b2fb22 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8f2c86a5b2a25ca3c3bbf3beb43a7542 = $(`<div id="html_8f2c86a5b2a25ca3c3bbf3beb43a7542" style="width: 100.0%; height: 100.0%;">Westbound Kingsway @ St. George St<br>Incidents within 250 m, 2021-2025: 174</div>`)[0];
+                popup_c799b5185d1cf3b46749069e29b2fb22.setContent(html_8f2c86a5b2a25ca3c3bbf3beb43a7542);
+            
+        
+
+        circle_marker_7c9dccf2ca7895ece7c19bca777c2fe3.bindPopup(popup_c799b5185d1cf3b46749069e29b2fb22)
+        ;
+
+        
+    
+    
+            var circle_marker_9a1924457f8f4935b5aefff953f404af = L.circleMarker(
+                [49.266021, -123.086122],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.379156810934899, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_fff926814d2673f177e8fed9a323d122 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d9987cc9c6082053881d44195dd56da5 = $(`<div id="html_d9987cc9c6082053881d44195dd56da5" style="width: 100.0%; height: 100.0%;">Eastbound Great Northern Way @ Foley St<br>Incidents within 250 m, 2021-2025: 160</div>`)[0];
+                popup_fff926814d2673f177e8fed9a323d122.setContent(html_d9987cc9c6082053881d44195dd56da5);
+            
+        
+
+        circle_marker_9a1924457f8f4935b5aefff953f404af.bindPopup(popup_fff926814d2673f177e8fed9a323d122)
+        ;
+
+        
+    
+    
+            var circle_marker_0759b45b764fe3b4494a421ef59aeec5 = L.circleMarker(
+                [49.26668, -123.090557],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.319069222452804, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_e7f192b1d692eeaa0f2370b43768d031 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5e4e4c937aac6ccb56eaf428bbc16bd9 = $(`<div id="html_5e4e4c937aac6ccb56eaf428bbc16bd9" style="width: 100.0%; height: 100.0%;">Eastbound Great Northern Way @ Carolina St<br>Incidents within 250 m, 2021-2025: 157</div>`)[0];
+                popup_e7f192b1d692eeaa0f2370b43768d031.setContent(html_5e4e4c937aac6ccb56eaf428bbc16bd9);
+            
+        
+
+        circle_marker_0759b45b764fe3b4494a421ef59aeec5.bindPopup(popup_e7f192b1d692eeaa0f2370b43768d031)
+        ;
+
+        
+    
+    
+            var circle_marker_1647dc28b3bc7ef960dcc74bd7764df1 = L.circleMarker(
+                [49.257027, -123.090227],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.278691369857183, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_ab5712231b5cdc241fbf0e6232d445c3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aa3bb77cf75851ee938ca7f70b9f05ed = $(`<div id="html_aa3bb77cf75851ee938ca7f70b9f05ed" style="width: 100.0%; height: 100.0%;">Westbound Kingsway @ Fraser St<br>Incidents within 250 m, 2021-2025: 155</div>`)[0];
+                popup_ab5712231b5cdc241fbf0e6232d445c3.setContent(html_aa3bb77cf75851ee938ca7f70b9f05ed);
+            
+        
+
+        circle_marker_1647dc28b3bc7ef960dcc74bd7764df1.bindPopup(popup_ab5712231b5cdc241fbf0e6232d445c3)
+        ;
+
+        
+    
+    
+            var circle_marker_be050d88b40eaa82bb023335627879c1 = L.circleMarker(
+                [49.262018, -123.07773],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.258404753433855, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_30e0bd6bd47ba8a55ff1e4540c09f5ec = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6d8bcb8ebd7eb84fea273486157007d7 = $(`<div id="html_6d8bcb8ebd7eb84fea273486157007d7" style="width: 100.0%; height: 100.0%;">Southbound Clark Dr @ E Broadway<br>Incidents within 250 m, 2021-2025: 154</div>`)[0];
+                popup_30e0bd6bd47ba8a55ff1e4540c09f5ec.setContent(html_6d8bcb8ebd7eb84fea273486157007d7);
+            
+        
+
+        circle_marker_be050d88b40eaa82bb023335627879c1.bindPopup(popup_30e0bd6bd47ba8a55ff1e4540c09f5ec)
+        ;
+
+        
+    
+    
+            var circle_marker_9bcd061dd867f2953379cb9117be092c = L.circleMarker(
+                [49.257418, -123.092371],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.197146462482281, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_a3f621fe82e0aeb5cbc54881e1731cfa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a2806ae8e7d5440b7737b4a1e780ab97 = $(`<div id="html_a2806ae8e7d5440b7737b4a1e780ab97" style="width: 100.0%; height: 100.0%;">Eastbound Kingsway @ Carolina St<br>Incidents within 250 m, 2021-2025: 151</div>`)[0];
+                popup_a3f621fe82e0aeb5cbc54881e1731cfa.setContent(html_a2806ae8e7d5440b7737b4a1e780ab97);
+            
+        
+
+        circle_marker_9bcd061dd867f2953379cb9117be092c.bindPopup(popup_a3f621fe82e0aeb5cbc54881e1731cfa)
+        ;
+
+        
+    
+    
+            var circle_marker_b7d035fe3f2fb2fe4399d253d02d0456 = L.circleMarker(
+                [49.258988, -123.114893],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.859629690996432, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_792e391484d95863a8d0b16b3e1be9d3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9fa8d8535c648072874b66a4073a1c58 = $(`<div id="html_9fa8d8535c648072874b66a4073a1c58" style="width: 100.0%; height: 100.0%;">Northbound Cambie St @ W 14 Ave<br>Incidents within 250 m, 2021-2025: 135</div>`)[0];
+                popup_792e391484d95863a8d0b16b3e1be9d3.setContent(html_9fa8d8535c648072874b66a4073a1c58);
+            
+        
+
+        circle_marker_b7d035fe3f2fb2fe4399d253d02d0456.bindPopup(popup_792e391484d95863a8d0b16b3e1be9d3)
+        ;
+
+        
+    
+    
+            var circle_marker_199308a2034d436af2718cbe53a273e6 = L.circleMarker(
+                [49.260758, -123.114831],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.501444896911831, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_9b2dd48f37ca96bc9d3b024b84e7e1b3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fa55a6caf310134a3378a6b1f3b3f232 = $(`<div id="html_fa55a6caf310134a3378a6b1f3b3f232" style="width: 100.0%; height: 100.0%;">Northbound Cambie St @ W 12 Ave<br>Incidents within 250 m, 2021-2025: 119</div>`)[0];
+                popup_9b2dd48f37ca96bc9d3b024b84e7e1b3.setContent(html_fa55a6caf310134a3378a6b1f3b3f232);
+            
+        
+
+        circle_marker_199308a2034d436af2718cbe53a273e6.bindPopup(popup_9b2dd48f37ca96bc9d3b024b84e7e1b3)
+        ;
+
+        
+    
+    
+            var circle_marker_6bbc5c7765169150a6a087477cc8e877 = L.circleMarker(
+                [49.259354, -123.077691],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.810874002769167, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_0a4a6873261e4bc0724178008792b487 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_61604123a98f8e172d41f6caf570ce12 = $(`<div id="html_61604123a98f8e172d41f6caf570ce12" style="width: 100.0%; height: 100.0%;">Southbound Clark Dr @ E 12 Ave<br>Incidents within 250 m, 2021-2025: 91</div>`)[0];
+                popup_0a4a6873261e4bc0724178008792b487.setContent(html_61604123a98f8e172d41f6caf570ce12);
+            
+        
+
+        circle_marker_6bbc5c7765169150a6a087477cc8e877.bindPopup(popup_0a4a6873261e4bc0724178008792b487)
+        ;
+
+        
+    
+    
+            var circle_marker_7d82acdacf5ad02d6ffd661fe2783f14 = L.circleMarker(
+                [49.264806, -123.07763],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.219415624004405, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_4b108fe122ecddfabbabe8fc2b750811 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_128e3274463285a8792ec723dfef011a = $(`<div id="html_128e3274463285a8792ec723dfef011a" style="width: 100.0%; height: 100.0%;">Southbound Clark Dr @ E 6th Ave<br>Incidents within 250 m, 2021-2025: 70</div>`)[0];
+                popup_4b108fe122ecddfabbabe8fc2b750811.setContent(html_128e3274463285a8792ec723dfef011a);
+            
+        
+
+        circle_marker_7d82acdacf5ad02d6ffd661fe2783f14.bindPopup(popup_4b108fe122ecddfabbabe8fc2b750811)
+        ;
+
+        
+    
+    
+            var circle_marker_c503c066aaa49c88aaf7e94f3ebf2996 = L.circleMarker(
+                [49.257158, -123.114908],
+                {"bubblingMouseEvents": true, "color": "#257de0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#257de0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.63667891434088, "stroke": true, "weight": 3}
+            ).addTo(map_c863259e5a31bd26ed0671cae70a94f8);
+        
+    
+        var popup_14aff23fdf92b3516ad96aac279536e2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_213fdfe534dd40413409a222f3d170db = $(`<div id="html_213fdfe534dd40413409a222f3d170db" style="width: 100.0%; height: 100.0%;">Northbound Cambie St @ W 16 Ave<br>Incidents within 250 m, 2021-2025: 52</div>`)[0];
+                popup_14aff23fdf92b3516ad96aac279536e2.setContent(html_213fdfe534dd40413409a222f3d170db);
+            
+        
+
+        circle_marker_c503c066aaa49c88aaf7e94f3ebf2996.bindPopup(popup_14aff23fdf92b3516ad96aac279536e2)
+        ;
+
+        
+    
+</script>
+</html>
